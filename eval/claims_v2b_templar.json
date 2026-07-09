@@ -1,0 +1,163 @@
+{
+  "target": {
+    "node_id": "method:41777adee489adbdc2b3753e2c5047be",
+    "qualified_name": "Templar::template",
+    "file_path": "lib/ansible/template/__init__.py"
+  },
+  "generated_at_commit": "d5a740ddca57ed344d1d023383d4aff563657424",
+  "generator": {
+    "model": "deepseek-v4-flash",
+    "prompt_version": "v2"
+  },
+  "claims": [
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template returns unsafe variables unchanged without passing them through the Jinja2 engine, by checking for the __UNSAFE__ attribute on the input variable.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 789,
+          "end_line": 790,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template wraps bare variable names in Jinja2 expression syntax when the convert_bare parameter is True, by calling _convert_bare_variable on the input.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 795,
+          "end_line": 796,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template short-circuits and returns the input unchanged when the input is a string that does not contain any Jinja2 delimiters, as determined by is_possibly_template.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 798,
+          "end_line": 800,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template preserves the type of a variable that is a single variable reference and whose resolved value is a non-templated type (like a dict or list), returning the resolved value directly instead of rendering it as a string.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 802,
+          "end_line": 813,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template caches the result of templating a single variable reference (only_one match) keyed by a SHA1 hash of the variable content and rendering options, and returns the cached result on subsequent calls with the same inputs.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 816,
+          "end_line": 830,
+          "relation": "subject"
+        },
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 842,
+          "end_line": 846,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template recursively templates each element when the input is a sequence (list or tuple), returning a new list of templated values.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 850,
+          "end_line": 857,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template recursively templates each value in a mapping (dict) while skipping keys listed in the static_vars parameter, preserving the original value for those static keys.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 858,
+          "end_line": 873,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template returns the input unchanged for any data type that is not a string, sequence, or mapping, acting as a pass-through for scalars like numbers and booleans.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 874,
+          "end_line": 875,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "interface_surface",
+      "claim_text": "Templar.template accepts parameters: variable (the data to template), convert_bare (bool, default False), preserve_trailing_newlines (bool, default True), escape_backslashes (bool, default True), fail_on_undefined (optional bool, defaults to instance setting), overrides (optional dict), convert_data (bool, default True), static_vars (list, default empty), cache (bool, default True), and disable_lookups (bool, default False).",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 779,
+          "end_line": 780,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "architecture_component",
+      "claim_text": "Templar.template is the primary public entry point on the Templar class for rendering Jinja2 templates in Ansible, delegating the actual rendering to the do_template method.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 779,
+          "end_line": 840,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "architecture_component",
+      "claim_text": "The InventoryModule.template method in the generator inventory plugin provides a simplified template interface that sets available_variables on the templar and directly calls do_template, bypassing the caching and type-checking logic of Templar.template.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/plugins/inventory/generator.py",
+          "start_line": 103,
+          "end_line": 105,
+          "relation": "subject"
+        }
+      ]
+    }
+  ]
+}
