@@ -6,7 +6,7 @@ line numbers present in the pycodegraph explore() context.
 
 from __future__ import annotations
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 SYSTEM_PROMPT = f"""\
 You are a precise code-claim generator working from graph-first structural context
@@ -31,6 +31,12 @@ Generate Summary Claims about the target symbol following these rules:
 5. NO OVER-ABSTRACTION: prefer specific symbol/function-level claims over vague
    module-level summaries. Name the concrete symbol, parameter, or branch.
 6. Do NOT set promotion_class — the downstream verifier assigns it.
+7. RETRIEVAL-FRIENDLY claim_text: claim_text is the ONLY text a downstream
+   full-text search can rank on (grounding spans are not indexed; claim_type is
+   only a filter). Spell the searchable idea out in natural-language prose — name
+   the symbol, parameter, and behavior in words — rather than burying it in code
+   identifiers or punctuation. The store's FTS is porter-stemmed, so natural
+   morphology (decompress / decompression) matches fine.
 
 Return ONLY a JSON object of exactly this shape:
 {{"claims": [{{"claim_type": "...", "claim_text": "...", "groundings": [

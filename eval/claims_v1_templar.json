@@ -1,0 +1,183 @@
+{
+  "target": {
+    "node_id": "method:41777adee489adbdc2b3753e2c5047be",
+    "qualified_name": "Templar::template",
+    "file_path": "lib/ansible/template/__init__.py"
+  },
+  "generated_at_commit": "d5a740ddca57ed344d1d023383d4aff563657424",
+  "generator": {
+    "model": "deepseek-v4-flash",
+    "prompt_version": "v1"
+  },
+  "claims": [
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template returns the input variable unchanged if it has the __UNSAFE__ attribute, bypassing all templating.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 789,
+          "end_line": 790,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "When convert_bare is True, Templar.template wraps the variable as a Jinja2 variable ('{{foo}}') before templating by calling _convert_bare_variable.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 795,
+          "end_line": 796,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template short-circuits and returns the input string unchanged if is_possibly_template returns False.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 798,
+          "end_line": 800,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "For a string that matches a single variable reference, Templar.template returns the resolved value directly without Jinja2 rendering if the resolved value is a NON_TEMPLATED_TYPES instance, preserving its type.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 805,
+          "end_line": 811,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template caches results keyed by a SHA1 hash of the variable and options, and returns the cached result on a cache hit when cache=True.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 817,
+          "end_line": 830,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template only stores results in the cache when cache=True and the input is a single variable reference (only_one is truthy).",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 845,
+          "end_line": 846,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "When the input variable is a sequence (list/tuple), Templar.template recursively templates each element and returns a new list.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 850,
+          "end_line": 857,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "When the input variable is a Mapping (dict), Templar.template recursively templates each value, skipping keys listed in static_vars which are copied unchanged.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 858,
+          "end_line": 873,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "behavior_contract",
+      "claim_text": "Templar.template returns non-string, non-sequence, non-Mapping inputs unchanged.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 874,
+          "end_line": 875,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "interface_surface",
+      "claim_text": "Templar.template accepts parameters: variable, convert_bare, preserve_trailing_newlines, escape_backslashes, fail_on_undefined, overrides, convert_data, static_vars, cache, and disable_lookups.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 779,
+          "end_line": 780,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "feature_concept",
+      "claim_text": "Templar.template is the primary entry point for recursively applying Jinja2 templating to Ansible data structures, including strings, lists, and dictionaries.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 779,
+          "end_line": 875,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "architecture_component",
+      "claim_text": "Templar.template is called by 39 callers across Ansible's playbook, strategy, and action plugins, making it a central templating hub.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 779,
+          "end_line": 779,
+          "relation": "subject"
+        }
+      ]
+    },
+    {
+      "claim_type": "task_shape_hint",
+      "claim_text": "Templar.template is shaped to handle both simple variable substitution and complex nested data structure templating, with caching for single-variable cases.",
+      "promotion_class": "soft_validated",
+      "groundings": [
+        {
+          "file_path": "lib/ansible/template/__init__.py",
+          "start_line": 779,
+          "end_line": 875,
+          "relation": "subject"
+        }
+      ]
+    }
+  ]
+}

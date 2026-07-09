@@ -1,0 +1,18 @@
+{
+  "_comment": "Frozen prompt-regression target set (#5). Properties are assertable (no gold text). Repo paths are relative to the claimgen root. Request.open was excluded — it resolves to a test function (test_Request_open), not ansible.module_utils.urls.Request.open; no iptables module found under modules/system.",
+  "targets": [
+    {
+      "target": "Templar.template",
+      "repo": "../ansible-code-and-docs/ansible",
+      "min_claims": 5,
+      "expected_types": ["behavior_contract", "interface_surface"],
+      "all_soft_validated": true
+    },
+    {
+      "target": "AnsibleModule.exit_json",
+      "repo": "../ansible-code-and-docs/ansible",
+      "min_claims": 3,
+      "expected_types": ["behavior_contract", "interface_surface"]
+    }
+  ]
+}
