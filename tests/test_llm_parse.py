@@ -27,7 +27,19 @@ def test_invalid_json_raises():
         _parse_claims("not json")
 
 
-def test_invalid_claim_shape_raises():
+def test_invalid_claim_shape_is_skipped():
     raw = '{"claims": [{"claim_type": "bogus", "claim_text": "x"}]}'
-    with pytest.raises(LLMError):
-        _parse_claims(raw)
+    # Per-claim resilience: malformed claims are skipped, not fatal.
+    assert _parse_claims(raw) == []
+
+
+def test_valid_claims_survive_alongside_malformed():
+    raw = (
+        '{"claims": ['
+        '{"claim_type": "bogus", "claim_text": "x"},'
+        '{"claim_type": "behavior_contract", "claim_text": "y"}'
+        "]}"
+    )
+    claims = _parse_claims(raw)
+    assert len(claims) == 1
+    assert claims[0].claim_text == "y"

@@ -9,6 +9,7 @@ local vLLM), then validates the payload with pydantic. Structured-outputs
 from __future__ import annotations
 
 import json
+import warnings
 
 from openai import OpenAI
 from pydantic import ValidationError
@@ -63,5 +64,7 @@ def _parse_claims(raw_json: str) -> list[Claim]:
         try:
             claims.append(Claim.model_validate(item))
         except ValidationError as exc:
-            raise LLMError(f"LLM produced an invalid claim: {exc}") from exc
+            # Per-claim resilience: a single malformed claim (e.g. the LLM
+            # omitting claim_text) must not discard the target's other claims.
+            warnings.warn(f"skipped malformed LLM claim: {exc}", stacklevel=2)
     return claims
