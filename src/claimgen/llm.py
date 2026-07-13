@@ -15,7 +15,12 @@ from openai import OpenAI
 from pydantic import ValidationError
 
 from .config import LLMConfig
-from .prompt import SYSTEM_PROMPT, build_user_prompt
+from .prompt import (
+    FILE_SYSTEM_PROMPT,
+    SYSTEM_PROMPT,
+    build_user_prompt,
+    build_user_prompt_for_file,
+)
 from .schema import Claim
 
 
@@ -34,6 +39,20 @@ class ClaimGenerator:
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": build_user_prompt(qualified_name, explore_context)},
+        ]
+        raw = self._call(messages)
+        return _parse_claims(raw)
+
+    def generate_for_file(
+        self, file_path: str, line_numbered_source: str
+    ) -> list[Claim]:
+        """File-axis peer to :meth:`generate` (#9). Uses FILE_SYSTEM_PROMPT."""
+        messages = [
+            {"role": "system", "content": FILE_SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": build_user_prompt_for_file(file_path, line_numbered_source),
+            },
         ]
         raw = self._call(messages)
         return _parse_claims(raw)
